@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrorvale — Spot the Difference</title>
+<meta name="description" content="Mirrorvale: six hand-drawn twin scenes, dozens of hidden differences. Click either picture to mark what changed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="bm-a"></span><span class="bm-b"></span></div>
+      <div class="brand-text">
+        <h1>MIRRORVALE</h1>
+        <p id="scene-name">Spot the difference</p>
+      </div>
+    </div>
+
+    <div class="counter" title="Differences still hiding">
+      <div class="counter-num"><span id="remain-num">–</span></div>
+      <div class="counter-label">still<br>hiding</div>
+      <div class="counter-pips" id="remain-pips" aria-hidden="true"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><label>Time</label><strong id="stat-time">0:00</strong></div>
+      <div class="stat"><label>Score</label><strong id="stat-score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="stat-streak">×0</strong></div>
+      <div class="stat"><label>Mistakes</label><strong id="stat-miss">0</strong></div>
+    </div>
+
+    <nav class="tools">
+      <button id="btn-hint" class="tool" title="Reveal the neighbourhood of one difference (H)">Hint <span id="hint-count" class="badge">3</span></button>
+      <button id="btn-lens" class="tool" title="Toggle the magnifying lens (L)">Lens</button>
+      <button id="btn-sound" class="tool" title="Toggle sound (S)">Sound</button>
+      <button id="btn-pause" class="tool" title="Pause (P)">Pause</button>
+      <button id="btn-menu" class="tool primary" title="Choose a scene (Esc)">Scenes</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-a">
+      <figcaption><span class="tag tag-a">A</span> Original</figcaption>
+      <canvas id="canvas-a" width="600" height="560" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div class="vs" aria-hidden="true">⇄</div>
+    <figure class="panel" id="panel-b">
+      <figcaption><span class="tag tag-b">B</span> Altered</figcaption>
+      <canvas id="canvas-b" width="600" height="560" tabindex="0" aria-label="Altered picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+  </main>
+
+  <footer id="tray">
+    <div id="message" role="status">Click either picture where the two disagree.</div>
+    <ol id="found-list" aria-label="Differences found so far"></ol>
+    <div id="keys-hint">Mouse: click to mark · Arrows + Enter: keyboard mark · H hint · L lens · P pause</div>
+  </footer>
+
+  <section id="overlay-menu" class="overlay hidden" aria-label="Scene selection">
+    <div class="sheet sheet-wide">
+      <h2>Choose a twin scene</h2>
+      <p class="sheet-sub">Every scene hides a handful of quiet changes. Find them all — fast, clean runs earn three stars.</p>
+      <div id="scene-grid"></div>
+      <p class="sheet-foot">Keyboard: arrows move the crosshair, Enter marks, Tab switches picture. Wrong marks cost 5 seconds.</p>
+    </div>
+  </section>
+
+  <section id="overlay-win" class="overlay hidden" aria-label="Scene complete">
+    <div class="sheet">
+      <div class="win-stars" id="win-stars">★★★</div>
+      <h2 id="win-title">Scene solved</h2>
+      <p class="sheet-sub" id="win-detail"></p>
+      <div class="win-rows" id="win-rows"></div>
+      <div class="sheet-actions">
+        <button id="btn-replay" class="tool">Replay</button>
+        <button id="btn-next" class="tool primary">Next scene →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="overlay-pause" class="overlay hidden" aria-label="Paused">
+    <div class="sheet">
+      <h2>Paused</h2>
+      <p class="sheet-sub">The twins wait. No peeking — the pictures are covered.</p>
+      <div class="sheet-actions">
+        <button id="btn-resume" class="tool primary">Resume</button>
+        <button id="btn-quit" class="tool">Scenes</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
